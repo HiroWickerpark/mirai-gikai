@@ -1,360 +1,217 @@
 @import "tailwindcss";
-@import "tw-animate-css";
 
-/* チャットUIのマークダウン表示用 */
-@source "../../node_modules/streamdown/dist/index.js";
-
-@plugin "@tailwindcss/typography";
-
-@custom-variant dark (&:is(.dark *));
-
+/*
+ * みらい議会＠奈良市 カラートークン。
+ * チームみらいのブランドカラーは使用しない。
+ * 文字色は背景に対してコントラスト比4.5:1以上を確保する
+ * （本文 #1a1a2e / 白背景、注記 #3f3f52 / 白背景、リンク #1e3a8a / 白背景）。
+ */
 @theme inline {
-  --breakpoint-sm: 500px;
-  --breakpoint-md: 700px;
-  --breakpoint-pc: 1000px;
-  --breakpoint-pcl: 1400px;
-
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-noto-sans-jp);
-  --font-lexend: var(--font-lexend-giga);
-  --color-sidebar-ring: var(--sidebar-ring);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar: var(--sidebar);
-  --color-chart-5: var(--chart-5);
-  --color-chart-4: var(--chart-4);
-  --color-chart-3: var(--chart-3);
-  --color-chart-2: var(--chart-2);
-  --color-chart-1: var(--chart-1);
-  --color-ring: var(--ring);
-  --color-input: var(--input);
-  --color-border: var(--border);
-  --color-destructive: var(--destructive);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-accent: var(--accent);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-muted: var(--muted);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-secondary: var(--secondary);
-  --color-primary-foreground: var(--primary-foreground);
   --color-primary: var(--primary);
   --color-primary-accent: var(--primary-accent);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-popover: var(--popover);
-  --color-card-foreground: var(--card-foreground);
-  --color-card: var(--card);
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-
-  --color-gray-300: #c7c7cc;
-
-  /* --- Mirai Design System Color Tokens --- */
-
-  /* Text */
-  --color-mirai-text: #1f2937;
-  --color-mirai-text-secondary: #404040;
-  --color-mirai-text-muted: #8e8e93;
-  --color-mirai-text-placeholder: #aeaeb2;
-  --color-mirai-text-note: #4c4c4c;
-  --color-mirai-text-subtle: #666666;
-  --color-mirai-text-close: #9f9b9b;
-  --color-mirai-text-slate: #4b5563;
-
-  /* Surface / Background */
-  --color-mirai-surface: #f7f4f0;
-  --color-mirai-surface-light: #eeeeee;
-  --color-mirai-surface-grouped: #f2f2f7;
-  --color-mirai-surface-muted: #e5e5ea;
-  --color-mirai-surface-tag: #e8e8e8;
-  --color-mirai-surface-warm: #eae6dd;
-  --color-mirai-surface-gray: #f6f6f6;
-
-  /* Border */
-  --color-mirai-border: #d2d2d2;
-  --color-mirai-border-light: #b1b1b1;
-  --color-mirai-border-muted: #bebcbc;
-
-  /* Stance semantic colors */
-  --color-stance-for-bg: #ecfcf1;
-  --color-stance-for-badge-start: #e2f6f3;
-  --color-stance-for-badge-end: #eef6e2;
-  --color-stance-against: #c9272a;
-  --color-stance-against-light: #d23c3f;
-  --color-stance-against-bg: #fff1f1;
-  --color-stance-against-badge-bg: #ffeaea;
-  --color-stance-neutral: #805f34;
-  --color-stance-neutral-badge-bg: #f7e8db;
-
-  /* Reaction */
-  --color-mirai-reaction-active: #dd425f;
-  --color-mirai-reaction-inactive: var(--color-mirai-text-muted);
-
-  /* Accent */
-  --color-mirai-star: #ff9500;
-  --color-mirai-highlight: #f4ff5f;
-  --color-mirai-badge-yellow: #fffd96;
-  --color-mirai-info-blue: #b2d3e8;
-
-  /* Progress */
-  --color-mirai-progress-track: #d9d9d9;
-  --color-mirai-progress-fill: #a9e89d;
-
-  /* Gradient endpoints */
-  --color-mirai-gradient-start: #64d8c6;
-  --color-mirai-gradient-end: #bcecd3;
-
-  /* Team Mirai brand (party design system) */
-  --color-mirai-brand-teal: #30bca7;
-  --color-mirai-brand-teal-hover: #089781;
-  --color-mirai-brand-teal-deep: #17594f;
-  --color-mirai-brand-teal-ink: #0b4036;
-  --color-mirai-brand-mint: #e2f6f3;
-
-  /* Topic analysis */
-  --color-topic-info-bg: #e5f3f0;
-  --color-topic-chip-bg: #f1f1f1;
-  --color-topic-count: #6b7775;
-  --color-topic-label: #909090;
-  --color-topic-affected: #c8642a;
-  --color-topic-industry: #2563a8;
-  --color-topic-expert: #0f8472;
-  --color-topic-citizen: #909090;
-
-  /* 引用文の明朝体（Noto Serif JP） */
-  --font-mirai-serif: var(--font-noto-serif-jp);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
 }
 
 :root {
-  --radius: 0.625rem;
-  --background: #f7f4ee;
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: #2aa693;
-  --primary-accent: #0f8472;
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.656 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
-  --leading-relaxed: 1.875;
+  --primary: #2b2a6b;
+  --primary-accent: #1e1c4f;
+  --gradient-start: #4c4a9e;
+  --gradient-end: #7a9e43;
+  --background: #ffffff;
+  --foreground: #1a1a2e;
+  --muted-text: #3f3f52;
+  --link: #1e3a8a;
+  --link-visited: #5b21b6;
+  --border: #6b6b80;
+  --surface: #f4f4f8;
+  --focus: #9a3412;
 }
 
-.dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.608 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family:
+    "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic",
+    Meiryo, sans-serif;
+  line-height: 1.8;
+  margin: 0;
 }
 
-@layer base {
-  * {
-    @apply border-border outline-ring/50;
-  }
-
-  /* フォーカスインジケーター - キーボードナビゲーション用のみ */
-  *:focus {
-    outline: none;
-  }
-
-  *:focus-visible {
-    outline: 2px solid var(--primary);
-    outline-offset: 2px;
-  }
-
-  /* ボタンのフォーカス - キーボードのみ */
-  button:focus {
-    outline: none;
-  }
-
-  button:focus-visible {
-    outline: 2px solid var(--primary);
-    outline-offset: 2px;
-  }
-
-  /* リンクのフォーカス - キーボードのみ */
-  a:focus {
-    outline: none;
-  }
-
-  a:focus-visible {
-    outline: 2px solid var(--primary);
-    outline-offset: 2px;
-  }
-
-  /* テーブルのフォーカス - キーボードのみ */
-  table:focus {
-    outline: none;
-  }
-
-  table:focus-visible {
-    outline: 2px solid var(--primary);
-    outline-offset: 2px;
-  }
-
-  body {
-    @apply bg-background text-foreground;
-  }
+a {
+  color: var(--link);
+  text-underline-offset: 0.15em;
+}
+a:visited {
+  color: var(--link-visited);
 }
 
-@layer components {
-  .bg-mirai-gradient {
-    background-image: linear-gradient(
-      to bottom right,
-      var(--color-mirai-gradient-start),
-      var(--color-mirai-gradient-end)
-    );
-  }
-
-  .bg-mirai-light-gradient {
-    background-image: linear-gradient(to bottom, #e2f6f3, #eef6e2);
-  }
-
-  .bg-mirai-white-fade {
-    background-image: linear-gradient(
-      180deg,
-      rgba(255, 255, 255, 0.3) 0%,
-      rgb(255, 255, 255) 62%
-    );
-  }
-
-  .border-mirai-gradient {
-    border: 2px solid transparent;
-    background-image:
-      linear-gradient(white, white),
-      linear-gradient(
-        -45deg,
-        var(--color-mirai-gradient-end) 0%,
-        var(--color-mirai-gradient-start) 100%
-      );
-    background-origin: border-box;
-    background-clip: padding-box, border-box;
-  }
-
-  .font-lexend {
-    font-family: var(--font-lexend-giga), system-ui, sans-serif;
-  }
+/* フォーカス枠が背景に埋もれないよう、太く高コントラストな枠にする */
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+/* 濃色ヘッダー上では白い枠にする（primary背景に対して高コントラスト） */
+.site-header :focus-visible {
+  outline-color: #ffffff;
 }
 
-/* カスタムアニメーション */
-@keyframes shake {
-  0%,
-  100% {
-    transform: translateX(0);
-  }
-
-  20%,
-  60% {
-    transform: translateX(-1px);
-  }
-
-  40%,
-  80% {
-    transform: translateX(1px);
-  }
+.site-header {
+  background: var(--primary);
+  color: #ffffff;
+  padding: 0.75rem 1rem;
+}
+.site-header a {
+  color: #ffffff;
+}
+.site-header-inner {
+  max-width: 64rem;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  align-items: center;
+  justify-content: space-between;
+}
+.site-title {
+  font-weight: 700;
+  font-size: 1.25rem;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.site-nav ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin: 0;
+  padding: 0;
 }
 
-.animate-shake {
-  animation: shake 0.4s ease-in-out;
-  animation-iteration-count: 1;
+.site-main {
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: 1rem;
+}
+.site-footer {
+  border-top: 2px solid var(--border);
+  margin-top: 3rem;
+  padding: 1.5rem 1rem 2.5rem;
+}
+.site-footer-inner {
+  max-width: 64rem;
+  margin: 0 auto;
+}
+.site-footer nav ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  padding: 0;
 }
 
-@keyframes bounce-gentle {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-
-  50% {
-    transform: translateY(5px);
-  }
+.hero {
+  margin: 0 0 1rem;
+}
+.hero img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 0.5rem;
+}
+.hero figcaption,
+.note,
+.meta {
+  color: var(--muted-text);
+}
+.hero figcaption {
+  font-size: 0.9rem;
+  margin-top: 0.25rem;
 }
 
-.animate-bounce-gentle {
-  animation: bounce-gentle 2s ease-in-out infinite;
+.disclaimer {
+  background: var(--surface);
+  border: 2px solid var(--primary);
+  border-radius: 0.5rem;
+  padding: 0.75rem 1rem;
+  margin: 1.5rem 0;
 }
 
-@keyframes fade-in {
-  from {
-    opacity: 0;
-    transform: translateY(4px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+.tablist {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  border-bottom: 3px solid var(--primary);
+  padding-bottom: 0.5rem;
+  margin-bottom: 1rem;
 }
-
-.animate-fade-in {
-  animation: fade-in 0.3s ease-out forwards;
-}
-
-button {
+.tab {
+  background: var(--surface);
+  color: var(--foreground);
+  border: 2px solid var(--border);
+  border-radius: 0.5rem;
+  padding: 0.5rem 1rem;
+  font: inherit;
   cursor: pointer;
 }
+.tab-selected {
+  background: var(--primary);
+  color: #ffffff;
+  border-color: var(--primary-accent);
+  font-weight: 700;
+}
+.tabpanel[hidden] {
+  display: none;
+}
 
-/* スクロールは保持しつつスクロールバーを非表示にするユーティリティ。 */
-@utility scrollbar-hide {
-  scrollbar-width: none; /* Firefox */
-  -ms-overflow-style: none; /* IE/Edge */
-
-  &::-webkit-scrollbar {
-    display: none; /* Chrome/Safari */
-  }
+.card-list {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 1rem;
+}
+.card {
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  padding: 0.75rem 1rem;
+}
+.card h5 {
+  margin: 0.25rem 0;
+  font-size: 1.05rem;
+}
+.source-list {
+  padding-left: 1.25rem;
+}
+.ext-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+th,
+td {
+  border: 1px solid var(--border);
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+  vertical-align: top;
+}
+th {
+  background: var(--surface);
+}
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--primary);
+  color: #ffffff;
+  padding: 0.5rem 1rem;
+  z-index: 10;
+}
+.skip-link:focus {
+  left: 0;
 }

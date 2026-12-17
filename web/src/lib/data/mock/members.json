@@ -1,0 +1,35 @@
+[
+  {
+    "id": "mock-m1",
+    "name": "モック議員A",
+    "reading": "もっくぎいんえー",
+    "faction": "モック会派A",
+    "isFactionRepresentative": true,
+    "partyFiling": null,
+    "role": "議長",
+    "note": "モックデータです。実データでは選挙時の届出党派を確認できた場合のみ表示します。",
+    "sortOrder": 1
+  },
+  {
+    "id": "mock-m2",
+    "name": "モック議員B",
+    "reading": "もっくぎいんびー",
+    "faction": "モック会派B",
+    "isFactionRepresentative": true,
+    "partyFiling": "モック党（選挙時の届出・モック）",
+    "role": null,
+    "note": "",
+    "sortOrder": 2
+  },
+  {
+    "id": "mock-m3",
+    "name": "モック議員C",
+    "reading": "もっくぎいんしー",
+    "faction": "無所属",
+    "isFactionRepresentative": false,
+    "partyFiling": null,
+    "role": null,
+    "note": "＊ 所属党派は公式資料で確認できていないため表示していません（モック注記）。",
+    "sortOrder": 3
+  }
+]

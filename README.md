@@ -1,53 +1,52 @@
-# みらい議会
+# みらい議会＠奈良市
 
-[![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/team-mirai-volunteer/mirai-gikai)
-[![codecov](https://codecov.io/gh/team-mirai/mirai-gikai/branch/develop/graph/badge.svg)](https://codecov.io/gh/team-mirai/mirai-gikai)
+奈良市議会の議案・審議結果・一般質問・議員名簿を、公式資料に基づいて閲覧できるサイトです。
 
-## セットアップ
+> **これは政党チームみらいが運営しているものではありません。**
+> 本サイトは個人が非公式に運営しています。奈良市・奈良市議会の公式サイトでもありません。
+
+本リポジトリは [team-mirai/mirai-gikai](https://github.com/team-mirai/mirai-gikai) のフォークです（本家サイト: https://gikai.team-mir.ai/ ）。fork ガイドライン（[FORK_GUIDELINES.md](./FORK_GUIDELINES.md)）に従い、名称・ロゴ・トップ画像・カラーテーマ・免責文言・ソース公開リンクを変更しています。ライセンスは AGPL-3.0 です（[LICENSE](./LICENSE)）。
+
+## 改変内容（2026-12-17、AGPL-3.0 第5条(a)に基づく明示）
+
+名取市版のような「閲覧専用」構成に改修しました。
+
+- 除去: AIチャット、法案インタビュー、トピック分析、worker、admin管理画面、Supabase一式
+- データ層: Drizzle ORM + @neondatabase/serverless（Neon / Postgres）。スキーマは `sessions / bills / general_questions / members` の新規設計（`web/src/lib/db/schema.ts`、マイグレーションSQLは `db/migrations/`）
+- 画面: トップ（会期タブ：議案全件・議員別一般質問カード）、議案個別ページ `/bills/[id]`、議員名簿、このサイトについて・利用規約・プライバシーポリシー
+- ブランディング: サイト名「みらい議会＠奈良市」、独自ロゴ・favicon・OGP・AI生成トップ画像（キャプション明記）、チームみらいのブランドカラー不使用、免責文言と fork版リポジトリへのリンクをフッター等に掲載
+
+## 開発
 
 ```bash
-# Supabaseの起動
-npx supabase start
-
-# 環境変数の設定（必要に応じて.envの内容を変更してください）
-cp .env.example .env
-
-# パッケージインストール
 pnpm install
-
-# SupabaseのDB初期化, 開発用シードデータのセットアップ
-pnpm db:reset
-
-# サーバー起動
-pnpm dev
+pnpm dev          # web 開発サーバー
+pnpm typecheck
+pnpm lint
+pnpm test
+ALLOW_JSON_FALLBACK=1 pnpm build   # DBなしローカルビルド確認
 ```
 
-## マイグレーション
+## データと環境変数
+
+- **本番は Neon が必須**です。接続文字列は Vercel 環境変数 `DATABASE_URL` にのみ設定し、コード・コミットに書かないでください。
+- `DATABASE_URL` 未設定時はローカル検証用に JSON を直接読むフォールバックがあります。探索順は `$NARA_DATA_DIR` → `../data`（`mirai-gikai-nara/data`）→ `data/` → 同梱モック（`web/src/lib/data/mock/`）。production では `ALLOW_JSON_FALLBACK=1` が無いとエラーになり、モック表示のまま公開される事故を防ぎます。
+- JSON スキーマ: `sessions.json` / `bills.json` / `questions.json`（`general_questions.json` も可）/ `members.json`。各要素の形は `web/src/lib/types.ts` を参照してください。
+
+## Neon への投入（seed）
 
 ```bash
-# マイグレーションファイル生成
-npx supabase migration new マイグレーション名
+# 検証のみ（DB不要）
+pnpm seed:dry-run
 
-# マイグレーション実行 & 型ファイル更新
-pnpm db:migrate
+# マイグレーション適用＋データ投入（全件入れ替え）
+DATABASE_URL=... pnpm seed
 ```
 
-## Adminユーザーの作成
+seed は `db/migrations/*.sql` を適用したうえで、JSON データをトランザクションで入れ替えます。データJSONの探索順は `$DATA_DIR` → `../data` → `data/` → 同梱モックです。`--mock` で同梱モックを明示できます。
 
-1. Supabase Studio上で Authentication > Add User からユーザーを作成
-2. Supabase Studio上で以下のSQLを実行
+## 掲載方針
 
-```sql
-UPDATE auth.users
-SET raw_app_meta_data = raw_app_meta_data || '{"roles": ["admin"]}'::jsonb
-WHERE email = '<1で作成したユーザーのemail>';
-```
-
-> [!NOTE]
-> ローカル開発環境では、`pnpm seed`（`pnpm db:reset` からも実行されます）によって `email: admin@example.com, password: admin123456` のAdminユーザーが作成されます。
-> このAdminユーザーは `SUPABASE_URL` が localhost を指している場合のみ作成され、ホスト環境（staging・preview ブランチ等）には作成されません。
-> メールアドレス・パスワードを変えたい場合は `SEED_ADMIN_EMAIL` / `SEED_ADMIN_PASSWORD` を設定してください。
-
-## Fork して独自サービスを運営する場合
-
-本リポジトリを fork して独自にサービスを運営する場合は、[Fork ガイドライン](./FORK_GUIDELINES.md) を確認してください。本家サービスとの混同防止のため、ロゴ・カラー・サービス名称などの変更が必要です。
+- 議案は報告・諮問・決議・請願を含めて全件掲載。結果欄に「ー」だけを使わず「議決なし」「採決予定」等の言葉で表示します。
+- 一般質問は議員1人ごとのカードで、評価・点数付けはしません。
+- 未公表の採決結果や質疑は推測で書きません。会派別賛否は公式に公表されている範囲のみ掲載します。

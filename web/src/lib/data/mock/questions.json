@@ -1,0 +1,48 @@
+[
+  {
+    "id": "mock-q1",
+    "sessionId": "mock-r8-3",
+    "memberName": "モック議員A",
+    "faction": "モック会派A",
+    "kind": "一般質問",
+    "themes": ["子育て支援", "待機児童"],
+    "summary": "モックの一般質問要旨です。実データでは、何を聞き、市側がどう答えたかを公式資料（会議録・議会だより等）に基づいて書きます。評価や点数付けはしません。",
+    "basis": "モックデータ（根拠資料なし）",
+    "sourceUrls": [
+      {
+        "label": "奈良市議会公式サイト",
+        "url": "https://www.city.nara.lg.jp/site/gikai/"
+      }
+    ],
+    "sortOrder": 1
+  },
+  {
+    "id": "mock-q2",
+    "sessionId": "mock-r8-3",
+    "memberName": "モック議員B",
+    "faction": "モック会派B",
+    "kind": "一般質問",
+    "themes": ["公共交通"],
+    "summary": "モックの一般質問要旨です。議員1人ごとにカードで表示します。",
+    "basis": "モックデータ（根拠資料なし）",
+    "sourceUrls": [],
+    "sortOrder": 2
+  },
+  {
+    "id": "mock-q3",
+    "sessionId": "mock-r8-6",
+    "memberName": "モック議員A",
+    "faction": "モック会派A",
+    "kind": "一般質問",
+    "themes": ["観光政策", "鹿の保護"],
+    "summary": "モックの一般質問要旨です。",
+    "basis": "モックデータ（根拠資料なし）",
+    "sourceUrls": [
+      {
+        "label": "質問通告書（モックPDF）",
+        "url": "https://example.jp/mock-question.pdf"
+      }
+    ],
+    "sortOrder": 1
+  }
+]

@@ -1,14 +1,11 @@
-/**
- * 外部リンク定数
- */
-export const EXTERNAL_LINKS = {
-  REPORT: "https://forms.gle/wJXXMt6cv2ZdiCgg6",
-  ABOUT_NOTE: "https://note.com/team_mirai_jp/n/nd1656aa5f86d",
-  DONATION: "https://team-mir.ai/support/donation",
-  TEAM_MIRAI_ABOUT: "https://team-mir.ai/about",
-  TERMS: "https://team-mir.ai/terms",
-  PRIVACY: "https://team-mir.ai/privacy",
-  FAQ: "https://team-mirai.notion.site/FAQ-28cf6f56bae180bd84e7f7ae80f806a1",
-  FORK_GUIDELINES_NOTE: "https://note.com/team_mirai_jp/n/nc59ec347e8c7",
-  GITHUB_REPO: "https://github.com/team-mirai/mirai-gikai",
-} as const;
+/** fork 版自身の公開リポジトリ（FORK_GUIDELINES 必須要件6） */
+export const GITHUB_REPO = "https://github.com/HiroWickerpark/mirai-gikai";
+/** 誤り報告・要望の受付（fork版リポジトリのIssues） */
+export const GITHUB_ISSUES =
+  "https://github.com/HiroWickerpark/mirai-gikai/issues";
+/** fork 元（本家）リポジトリ（推奨掲載） */
+export const UPSTREAM_GITHUB_REPO = "https://github.com/team-mirai/mirai-gikai";
+/** 本家「みらい議会」サイト（推奨掲載） */
+export const UPSTREAM_SITE = "https://gikai.team-mir.ai/";
+/** 奈良市議会公式サイト */
+export const NARA_CITY_COUNCIL = "https://www.city.nara.lg.jp/site/gikai/";

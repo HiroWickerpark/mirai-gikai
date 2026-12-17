@@ -1,0 +1,41 @@
+[
+  {
+    "id": "mock-r8-3",
+    "slug": "r8-3",
+    "name": "令和8年3月定例会（モック）",
+    "kind": "定例会",
+    "fiscalYear": 2026,
+    "startDate": "2026-02-25",
+    "endDate": "2026-03-25",
+    "status": "閉会",
+    "summary": "これは表示検証用のモックデータです。実データに差し替えると、この要約も公式資料に基づく内容になります。",
+    "sourceUrl": "https://www.city.nara.lg.jp/site/gikai/",
+    "sortOrder": 1
+  },
+  {
+    "id": "mock-r8-6",
+    "slug": "r8-6",
+    "name": "令和8年6月定例会（モック）",
+    "kind": "定例会",
+    "fiscalYear": 2026,
+    "startDate": "2026-06-05",
+    "endDate": "2026-06-24",
+    "status": "閉会",
+    "summary": "モックの2会期目です。会期タブの切り替えと、報告・諮問・請願を含む全件表示を確認するためのデータです。",
+    "sourceUrl": "https://www.city.nara.lg.jp/site/gikai/",
+    "sortOrder": 2
+  },
+  {
+    "id": "mock-r8-12",
+    "slug": "r8-12",
+    "name": "令和8年12月定例会（モック）",
+    "kind": "定例会",
+    "fiscalYear": 2026,
+    "startDate": "2026-12-01",
+    "endDate": null,
+    "status": "開会中",
+    "summary": "モックの開会中会期です。結果が未確定の議案は「採決予定」と表示されます。",
+    "sourceUrl": null,
+    "sortOrder": 3
+  }
+]

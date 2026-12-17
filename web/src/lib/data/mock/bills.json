@@ -1,0 +1,118 @@
+[
+  {
+    "id": "mock-b1",
+    "sessionId": "mock-r8-3",
+    "number": "議案第1号",
+    "category": "議案",
+    "title": "令和8年度奈良市一般会計予算（モック）",
+    "result": "原案可決",
+    "resultDetail": "賛成多数で可決（モック）",
+    "summary": "モック議案の概要です。実データでは公式資料に基づき、何が問われ、どう決まったかを書きます。",
+    "factionVotes": [
+      {
+        "faction": "モック会派A",
+        "vote": "賛成"
+      },
+      {
+        "faction": "モック会派B",
+        "vote": "反対"
+      }
+    ],
+    "sourceUrl": "https://www.city.nara.lg.jp/site/gikai/",
+    "sourceLabel": "奈良市議会公式サイト",
+    "sortOrder": 1
+  },
+  {
+    "id": "mock-b2",
+    "sessionId": "mock-r8-3",
+    "number": "報告第1号",
+    "category": "報告",
+    "title": "専決処分の報告について（モック）",
+    "result": "ー",
+    "resultDetail": "",
+    "summary": "報告案件は議決を伴わないため、結果欄は「議決なし」と言葉で表示します（モック）。",
+    "factionVotes": null,
+    "sourceUrl": "https://www.city.nara.lg.jp/site/gikai/",
+    "sourceLabel": "奈良市議会公式サイト",
+    "sortOrder": 2
+  },
+  {
+    "id": "mock-b3",
+    "sessionId": "mock-r8-3",
+    "number": "諮問第1号",
+    "category": "諮問",
+    "title": "人権擁護委員候補者の推薦について（モック）",
+    "result": "適任と答申",
+    "resultDetail": "",
+    "summary": "諮問案件のモックです。",
+    "factionVotes": null,
+    "sourceUrl": null,
+    "sourceLabel": "",
+    "sortOrder": 3
+  },
+  {
+    "id": "mock-b4",
+    "sessionId": "mock-r8-6",
+    "number": "議案第10号",
+    "category": "議案",
+    "title": "奈良市条例の一部改正について（モック）",
+    "result": "原案可決",
+    "resultDetail": "全会一致で可決（モック）",
+    "summary": "モック議案です。",
+    "factionVotes": null,
+    "sourceUrl": "https://example.jp/mock-bill.pdf",
+    "sourceLabel": "議案書（モックPDF）",
+    "sortOrder": 1
+  },
+  {
+    "id": "mock-b5",
+    "sessionId": "mock-r8-6",
+    "number": "請願第1号",
+    "category": "請願",
+    "title": "子育て支援の拡充を求める請願（モック）",
+    "result": "不採択",
+    "resultDetail": "賛成少数で不採択（モック）",
+    "summary": "請願のモックです。意見が分かれた経緯を公式資料に基づいて書きます。",
+    "factionVotes": [
+      {
+        "faction": "モック会派A",
+        "vote": "反対"
+      },
+      {
+        "faction": "モック会派B",
+        "vote": "賛成"
+      }
+    ],
+    "sourceUrl": null,
+    "sourceLabel": "",
+    "sortOrder": 2
+  },
+  {
+    "id": "mock-b6",
+    "sessionId": "mock-r8-6",
+    "number": "決議第1号",
+    "category": "決議",
+    "title": "平和に関する決議（モック）",
+    "result": "原案可決",
+    "resultDetail": "",
+    "summary": "決議のモックです。",
+    "factionVotes": null,
+    "sourceUrl": null,
+    "sourceLabel": "",
+    "sortOrder": 3
+  },
+  {
+    "id": "mock-b7",
+    "sessionId": "mock-r8-12",
+    "number": "議案第20号",
+    "category": "議案",
+    "title": "令和8年度奈良市一般会計補正予算（モック）",
+    "result": "",
+    "resultDetail": "",
+    "summary": "開会中会期のモック議案です。結果欄は「採決予定」と表示されます。",
+    "factionVotes": null,
+    "sourceUrl": null,
+    "sourceLabel": "",
+    "sortOrder": 1
+  }
+]
