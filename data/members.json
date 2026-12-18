@@ -172,7 +172,7 @@
     "isFactionRepresentative": false,
     "partyFiling": "無所属",
     "role": null,
-    "note": null,
+    "note": "＊選挙時の党派は無所属、現在の所属会派は自民党・無所属の会（会派と党派は異なる）",
     "sortOrder": 16
   },
   {
@@ -304,7 +304,7 @@
     "isFactionRepresentative": true,
     "partyFiling": "無所属",
     "role": null,
-    "note": null,
+    "note": "＊選挙時の党派は無所属、現在の所属会派は自民党・無所属の会（会派と党派は異なる）",
     "sortOrder": 28
   },
   {
