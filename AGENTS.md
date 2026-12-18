@@ -37,6 +37,6 @@
 ## 更新運用（公開後）
 
 - 毎週、奈良市議会公式サイトを確認する。更新するのは議案一覧・審議結果・一般質問・議会だより（または会議録の議事要旨）がそろった場合のみ。更新したら公開版を最新に合わせ、確認は不要。確認時に掲載済み内容も公式資料と照合し、誤りはその場で直す。
-- 議案の「詳しい版」（bills.detail）は週に約20件ずつ追加する。進捗は `docs/detail-progress.json` で管理し、追加したら status を done にして再 seed する。
+- 議案の「詳しい版」（bills.detail）は週に約20件ずつ追加する。進捗は `docs/detail-progress.json` で管理し、追加したら status を done にする。実データJSONはリポジトリ直下 `data/` が正本で、Vercel build 時に `DATABASE_URL` があれば自動 seed されるため、手作業の再 seed はしない。
 - フッターの最終更新日は `web/src/config/site-meta.ts` の LAST_UPDATED_DATE を週次更新のたびに書き換える。次回更新予定日は +7 日で自動表示される。
 - 誤り報告は fork 版リポジトリの Issues で受け付ける。本家のフォーム・寄附ページ等へ誘導しない。

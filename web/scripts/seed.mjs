@@ -10,15 +10,20 @@
  *   → ../../data（repo/data）→ 同梱モック（src/lib/data/mock）。
  * 接続文字列は環境変数 DATABASE_URL のみから読む。コードに書かないこと。
  * マイグレーションSQL（db/migrations/*.sql）もあわせて適用する。
+ * Vercel の build から --if-configured で呼ばれた場合は、DATABASE_URL が
+ * 設定されているときだけ投入し、未設定なら初回デプロイを止めずにスキップする。
+ * これにより、運営者が Neon の画面で SQL を貼る作業は不要になる。
  */
-import { neon } from "@neondatabase/serverless";
-import { existsSync, readFileSync, readdirSync } from "node:fs";
+
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { neon } from "@neondatabase/serverless";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const args = new Set(process.argv.slice(2));
 const dryRun = args.has("--dry-run");
+const ifConfigured = args.has("--if-configured");
 
 function dataDir() {
   const candidates = [
@@ -114,6 +119,12 @@ if (dryRun) {
 
 const url = process.env.DATABASE_URL;
 if (!url) {
+  if (ifConfigured) {
+    console.log(
+      "DATABASE_URL 未設定のため seed をスキップします（設定後の再デプロイで投入されます）。"
+    );
+    process.exit(0);
+  }
   throw new Error(
     "DATABASE_URL が設定されていません（Vercel環境変数等で設定してください）。"
   );

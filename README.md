@@ -43,7 +43,7 @@ pnpm seed:dry-run
 DATABASE_URL=... pnpm seed
 ```
 
-seed は `db/migrations/*.sql` を適用したうえで、JSON データをトランザクションで入れ替えます。データJSONの探索順は `$DATA_DIR` → `../data` → `data/` → 同梱モックです。`--mock` で同梱モックを明示できます。
+seed は `db/migrations/*.sql` を適用したうえで、JSON データをトランザクションで入れ替えます。実データJSONはリポジトリ直下の `data/` に置きます（公式資料に基づく公開情報のみ）。Vercel の build は `DATABASE_URL` が設定されていれば seed を自動実行し、未設定ならスキップします。そのため、Neon の画面で SQL を貼る作業は不要で、週次更新もデータJSONの更新とデプロイで Neon に反映されます。`DATABASE_URL` は Production 環境だけに設定してください（Preview のビルドで本番DBを入れ替えないため）。
 
 ## 掲載方針
 
